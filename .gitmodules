@@ -48,3 +48,8 @@
 	url = https://github.com/status-im/nim-confutils.git
 	ignore = untracked
 	branch = master
+[submodule "vendor/nwaku"]
+	path = vendor/nwaku
+	url = https://github.com/waku-org/nwaku.git
+	ignore = untracked
+	branch = master

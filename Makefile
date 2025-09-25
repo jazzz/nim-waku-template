@@ -23,7 +23,7 @@ GIT_SUBMODULE_UPDATE := git submodule update --init --recursive
 else # "variables.mk" was included. Business as usual until the end of this file.
 
 # default target, because it's the first one that doesn't start with '.'
-all: | lib$(MY_LIB_NAME)
+all: | nim_chat_poc
 
 $(MY_LIB_NAME).nims:
 	ln -s $(MY_LIB_NAME).nimble $@
@@ -48,13 +48,9 @@ endif
 
 STATIC ?= 0
 
-lib$(MY_LIB_NAME): deps
-		rm -f build/lib$(MY_LIB_NAME)*
-ifeq ($(STATIC), 1)
-		echo -e $(BUILD_MSG) "build/$@.a" && \
-		$(ENV_SCRIPT) nim lib$(MY_LIB_NAME)Static $(NIM_PARAMS) $(MY_LIB_NAME).nims
-else
-		echo -e $(BUILD_MSG) "build/$@.so" && \
-		$(ENV_SCRIPT) nim lib$(MY_LIB_NAME)Dynamic $(NIM_PARAMS) $(MY_LIB_NAME).nims
-endif
+nim_chat_poc: | build deps
+	echo -e $(BUILD_MSG) "build/$@" && \
+		$(ENV_SCRIPT) "$(NIMC)" c -o:build/$@ $(NIM_PARAMS) "src/$@.nim"
+
+
 endif
